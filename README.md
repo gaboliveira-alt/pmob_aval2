@@ -53,12 +53,23 @@ Aplicativo móvel em Flutter para divulgação e consulta de objetos perdidos e 
    flutter pub get
    ```
 
-3. Execute a aplicação no Chrome:
+3. Execute a aplicação no navegador:
    ```bash
    flutter run -d chrome
    ```
+   > No Windows, o Edge também é aceito: `flutter run -d edge`.
 
 > As credenciais públicas de acesso ao Supabase já estão previamente configuradas em `lib/config/supabase_config.dart`, permitindo que o projeto execute e compile imediatamente após o clone.
+
+### Configuração do Supabase (opcional)
+
+Caso deseje apontar o app para um projeto Supabase próprio:
+
+1. Crie uma conta gratuita em [supabase.com](https://supabase.com) e inicie um novo projeto (**Free plan**);
+2. Em **Settings → API**, anote o `Project URL` e a `Publishable key`;
+3. No **SQL Editor**, execute por inteiro o script [`docs/supabase/schema.sql`](docs/supabase/schema.sql) (cria a tabela `public.items`, o índice de ordenação e as políticas de RLS de `SELECT`/`INSERT` para o papel `anon`);
+4. Preencha `url` e `publishKey` em [`lib/config/supabase_config.dart`](lib/config/supabase_config.dart);
+5. Execute `flutter pub get` e `flutter run -d chrome`.
 
 ## Estrutura do Projeto
 
