@@ -43,18 +43,12 @@ final class ItemCard extends StatelessWidget {
                 ),
                 const SizedBox(width: 4),
                 Expanded(
-                  child: Text(
-                    item.location,
-                    style: theme.textTheme.bodySmall,
-                  ),
+                  child: Text(item.location, style: theme.textTheme.bodySmall),
                 ),
               ],
             ),
             const SizedBox(height: 8),
-            Text(
-              item.description,
-              style: theme.textTheme.bodyMedium,
-            ),
+            Text(item.description, style: theme.textTheme.bodyMedium),
             const SizedBox(height: 12),
             Text(
               _formatDateTime(item.createdAt),
