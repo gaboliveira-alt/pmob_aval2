@@ -46,9 +46,7 @@ final class _RegisterItemScreenState extends State<RegisterItemScreen> {
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(
-            controller.submitErrorMessage ?? 'Erro ao salvar.',
-          ),
+          content: Text(controller.submitErrorMessage ?? 'Erro ao salvar.'),
         ),
       );
     }
@@ -60,9 +58,7 @@ final class _RegisterItemScreenState extends State<RegisterItemScreen> {
     final isEnabled = !controller.isSubmitting;
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Cadastrar objeto'),
-      ),
+      appBar: AppBar(title: const Text('Cadastrar objeto')),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Form(
@@ -136,7 +132,7 @@ final class _RegisterItemScreenState extends State<RegisterItemScreen> {
               ),
               const SizedBox(height: 16),
               DropdownButtonFormField<ItemSituation>(
-                value: _situation,
+                initialValue: _situation,
                 decoration: const InputDecoration(
                   labelText: 'Situação',
                   border: OutlineInputBorder(),
@@ -169,9 +165,7 @@ final class _RegisterItemScreenState extends State<RegisterItemScreen> {
                     ? const SizedBox(
                         width: 18,
                         height: 18,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                        ),
+                        child: CircularProgressIndicator(strokeWidth: 2),
                       )
                     : const Icon(Icons.save_outlined),
                 label: Text(controller.isSubmitting ? 'Salvando...' : 'Salvar'),

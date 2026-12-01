@@ -51,36 +51,33 @@ final class ItemsListScreen extends StatelessWidget {
 
   Widget _buildBody(BuildContext context, ItemsController controller) {
     return switch (controller.status) {
-      ItemsStatus.initial || ItemsStatus.loading => const Center(
-          child: CircularProgressIndicator(),
-        ),
+      ItemsStatus.initial ||
+      ItemsStatus.loading => const Center(child: CircularProgressIndicator()),
       ItemsStatus.error => _ErrorStateView(
-          message: controller.errorMessage ??
-              'Não foi possível carregar os registros.',
-          onRetry: controller.loadItems,
-        ),
+        message:
+            controller.errorMessage ??
+            'Não foi possível carregar os registros.',
+        onRetry: controller.loadItems,
+      ),
       ItemsStatus.loaded when controller.items.isEmpty =>
         const _EmptyStateView(),
       ItemsStatus.loaded => RefreshIndicator(
-          onRefresh: () => _refresh(context, controller),
-          child: ListView.separated(
-            physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.all(16),
-            itemCount: controller.items.length,
-            separatorBuilder: (_, __) => const SizedBox(height: 12),
-            itemBuilder: (context, index) =>
-                ItemCard(item: controller.items[index]),
-          ),
+        onRefresh: () => _refresh(context, controller),
+        child: ListView.separated(
+          physics: const AlwaysScrollableScrollPhysics(),
+          padding: const EdgeInsets.all(16),
+          itemCount: controller.items.length,
+          separatorBuilder: (_, _) => const SizedBox(height: 12),
+          itemBuilder: (context, index) =>
+              ItemCard(item: controller.items[index]),
         ),
+      ),
     };
   }
 }
 
 final class _ErrorStateView extends StatelessWidget {
-  const _ErrorStateView({
-    required this.message,
-    required this.onRetry,
-  });
+  const _ErrorStateView({required this.message, required this.onRetry});
 
   final String message;
   final VoidCallback onRetry;
@@ -95,11 +92,7 @@ final class _ErrorStateView extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
-              Icons.cloud_off,
-              size: 64,
-              color: theme.colorScheme.error,
-            ),
+            Icon(Icons.cloud_off, size: 64, color: theme.colorScheme.error),
             const SizedBox(height: 16),
             Text(
               message,
